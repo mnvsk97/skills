@@ -1,0 +1,4 @@
+display_name: Skillcheck
+short_description: Review and validate agent skills before release or CI merge.
+default_prompt: Run skillcheck on this skills repository and report release blockers.
+

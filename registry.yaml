@@ -8,12 +8,12 @@ skills:
     summary: "Idea placeholder. Define the workflow before installing or using broadly."
 
   - name: skillcheck
-    status: draft
+    status: active
     origin: local
-    bucket: personal
-    path: .out-of-scope/personal/skillcheck
+    bucket: engineering
+    path: skills/engineering/skillcheck
     project_links: []
-    summary: "Idea placeholder for reviewing, validating, or hardening agent skills."
+    summary: "Review and validate agent skills before release or CI merge."
 
   - name: box
     status: draft

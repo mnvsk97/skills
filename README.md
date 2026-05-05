@@ -20,7 +20,7 @@ The point of this repo is to keep my day-to-day agent workflows sharp, reusable,
 
 Agents are useful when they have tight feedback loops and clear operating habits. This repo collects my own habits as small skills that can be installed, edited, and linked into real projects.
 
-The first active skill is about isolated testing because local environments lie often: stale dependencies, hidden host tools, and machine-specific state can make test results hard to trust.
+The first active skills focus on reliable feedback loops: isolated container testing and skill validation.
 
 ## Quickstart
 
@@ -38,11 +38,14 @@ make skillcheck
 
 Install or link the skills using whichever agent supports your target format. For Codex, use the plugin manifest at `.codex-plugin/plugin.json`.
 
+See [docs/install.md](./docs/install.md) for Codex, Claude Code, Cursor, and generic agent notes.
+
 ## Reference
 
 ### Engineering
 
 - [docker-isolated-testing](./skills/engineering/docker-isolated-testing/SKILL.md) - Build and run project tests inside disposable Docker containers for isolation and reproducibility.
+- [skillcheck](./skills/engineering/skillcheck/SKILL.md) - Review and validate agent skills before release or CI merge.
 
 ### Personal Drafts
 
@@ -51,7 +54,6 @@ These are idea capture folders. They are intentionally excluded from `.codex-plu
 | Skill | Status | Purpose |
 | --- | --- | --- |
 | `eyeroll` | draft | Placeholder for the future workflow. |
-| `skillcheck` | draft | Placeholder for agent skill validation and review workflows. |
 | `box` | draft | Placeholder for the future workflow. |
 | `voice-suggester` | draft | Placeholder for voice, tone, or wording suggestion workflows. |
 | `agentbreak` | draft | Placeholder for the future workflow. |

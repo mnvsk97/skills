@@ -10,7 +10,7 @@ This repository is Saikrishna's personal collection of agent skills: workflows c
 - Keep each skill in its own folder with a required `SKILL.md`.
 - Use lowercase kebab-case folder names, matching the `name` field in `SKILL.md`.
 - Keep `registry.yaml` in sync with every real skill folder.
-- Keep `.codex-plugin/plugin.json` in sync with every active installable skill.
+- Keep `.codex-plugin/plugin.json` covering every active installable skill.
 - Keep skill instructions concise. Put detailed references in `references/`, repeatable code in `scripts/`, and reusable output files in `assets/`.
 - Do not add README-style documentation inside individual skill folders. Use the top-level `README.md`, bucket `README.md` files, and `registry.yaml` for catalog context.
 - Treat `draft` skills as idea capture until the trigger conditions, workflow, and validation path are specific enough to use.
@@ -33,5 +33,5 @@ An `active` skill must have:
 - A short workflow that tells an agent what to do first, what to avoid, and how to verify.
 - A matching entry in `registry.yaml`.
 - A path under `skills/`.
-- An entry in `.codex-plugin/plugin.json`.
+- Coverage from `.codex-plugin/plugin.json`.
 - Optional `agents/openai.yaml` only when the skill is ready to show in UI lists.

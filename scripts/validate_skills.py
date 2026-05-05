@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 INSTALLABLE_ROOT = ROOT / "skills"
 OUT_OF_SCOPE_ROOT = ROOT / ".out-of-scope"
+INSTALLABLE_BUCKETS = {"engineering", "productivity", "misc"}
 
 
 def parse_frontmatter(path: Path) -> dict[str, str]:
@@ -71,6 +72,17 @@ def find_skill_dirs() -> list[Path]:
     return sorted(dirs)
 
 
+def file_contains(path: Path, text: str) -> bool:
+    return path.exists() and text in path.read_text(encoding="utf-8")
+
+
+def file_contains_any(path: Path, texts: list[str]) -> bool:
+    if not path.exists():
+        return False
+    content = path.read_text(encoding="utf-8")
+    return any(text in content for text in texts)
+
+
 def main() -> int:
     errors: list[str] = []
     registry = registry_entries()
@@ -82,6 +94,7 @@ def main() -> int:
 
     skill_dirs = find_skill_dirs()
     skill_names: set[str] = set()
+    active_skill_dirs: list[Path] = []
 
     for skill_dir in sorted(skill_dirs):
         skill_path = skill_dir / "SKILL.md"
@@ -119,8 +132,32 @@ def main() -> int:
         if entry.get("status") != "active" and is_installable:
             errors.append(f"{skill_path.relative_to(ROOT)}: non-active skills must stay out of skills/")
 
+        if is_installable:
+            parts = skill_dir.relative_to(INSTALLABLE_ROOT).parts
+            bucket = parts[0] if parts else ""
+            if bucket not in INSTALLABLE_BUCKETS:
+                errors.append(f"{skill_path.relative_to(ROOT)}: installable bucket '{bucket}' is not allowed")
+            if entry.get("bucket") != bucket:
+                errors.append(f"registry.yaml: entry '{name}' bucket must be '{bucket}'")
+
+        if entry.get("status") == "active":
+            active_skill_dirs.append(skill_dir)
+
     for name in sorted(set(registry) - skill_names):
         errors.append(f"registry.yaml: entry '{name}' has no matching skill folder")
+
+    readme = ROOT / "README.md"
+    for skill_dir in active_skill_dirs:
+        name = skill_dir.name
+        relative_skill = skill_dir.relative_to(ROOT).as_posix()
+        skill_link = f"{relative_skill}/SKILL.md"
+        if not file_contains_any(readme, [f"]({skill_link})", f"](./{skill_link})"]):
+            errors.append(f"README.md: missing link to active skill '{name}'")
+
+        bucket_readme = skill_dir.parent / "README.md"
+        bucket_link = f"./{name}/SKILL.md"
+        if not file_contains(bucket_readme, f"]({bucket_link})"):
+            errors.append(f"{bucket_readme.relative_to(ROOT)}: missing link to active skill '{name}'")
 
     if errors:
         print("Skill validation failed:")

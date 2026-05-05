@@ -33,6 +33,61 @@ description: Use this skill when the user wants to test in Docker containers, te
 - Multi-service projects: prefer Compose when service dependencies are required.
 - Unknown projects: ask for the intended test command only after inspecting the repository.
 
+## Example Container Patterns
+
+Use these as starting points, not as mandatory commands.
+
+### Node With npm
+
+```sh
+docker run --rm \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  node:22-bookworm \
+  sh -lc 'npm ci && npm test'
+```
+
+### Node With pnpm
+
+```sh
+docker run --rm \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  node:22-bookworm \
+  sh -lc 'corepack enable && pnpm install --frozen-lockfile && pnpm test'
+```
+
+### Python With uv
+
+```sh
+docker run --rm \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  ghcr.io/astral-sh/uv:python3.12-bookworm \
+  sh -lc 'uv sync --frozen && uv run pytest'
+```
+
+### Python With requirements.txt
+
+```sh
+docker run --rm \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  python:3.12-bookworm \
+  sh -lc 'python -m pip install -r requirements.txt && python -m pytest'
+```
+
+### Docker Compose
+
+Use Compose when the tests need services such as Postgres, Redis, queues, object storage, or a browser service.
+
+```sh
+docker compose run --rm test
+docker compose down --volumes --remove-orphans
+```
+
+If the project has no `test` service, inspect the compose file and run the smallest service command that exercises the requested test path.
+
 ## Verification Output
 
 Report:
@@ -42,4 +97,3 @@ Report:
 - The exact test command run.
 - Pass/fail result and the most relevant failure lines.
 - Any cleanup performed.
-

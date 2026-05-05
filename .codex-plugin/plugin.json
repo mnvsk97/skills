@@ -1,6 +1,6 @@
 {
   "name": "saikrishna-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Small, composable agent skills for daily engineering workflows.",
   "license": "MIT",
   "skills": "./skills/",
