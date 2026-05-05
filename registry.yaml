@@ -1,0 +1,48 @@
+skills:
+  - name: eyeroll
+    status: draft
+    origin: local
+    bucket: personal
+    path: .out-of-scope/personal/eyeroll
+    project_links: []
+    summary: "Idea placeholder. Define the workflow before installing or using broadly."
+
+  - name: skillcheck
+    status: draft
+    origin: local
+    bucket: personal
+    path: .out-of-scope/personal/skillcheck
+    project_links: []
+    summary: "Idea placeholder for reviewing, validating, or hardening agent skills."
+
+  - name: box
+    status: draft
+    origin: local
+    bucket: personal
+    path: .out-of-scope/personal/box
+    project_links: []
+    summary: "Idea placeholder. Define the workflow before installing or using broadly."
+
+  - name: voice-suggester
+    status: draft
+    origin: local
+    bucket: personal
+    path: .out-of-scope/personal/voice-suggester
+    project_links: []
+    summary: "Idea placeholder for suggesting voice, tone, phrasing, or style."
+
+  - name: agentbreak
+    status: draft
+    origin: local
+    bucket: personal
+    path: .out-of-scope/personal/agentbreak
+    project_links: []
+    summary: "Idea placeholder. Define the workflow before installing or using broadly."
+
+  - name: docker-isolated-testing
+    status: active
+    origin: local
+    bucket: engineering
+    path: skills/engineering/docker-isolated-testing
+    project_links: []
+    summary: "Build and run project tests inside disposable Docker containers for isolation and reproducibility."

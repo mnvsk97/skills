@@ -1,0 +1,19 @@
+{
+  "name": "saikrishna-skills",
+  "version": "0.1.0",
+  "description": "Small, composable agent skills for daily engineering workflows.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Saikrishna Skills",
+    "shortDescription": "Small agent skills for daily engineering workflows.",
+    "longDescription": "A personal collection of small, composable agent skills for repeatable engineering habits.",
+    "developerName": "Saikrishna",
+    "category": "Productivity",
+    "capabilities": ["Write"],
+    "defaultPrompt": [
+      "Test this project in an isolated Docker container.",
+      "Help me turn this workflow into a reusable skill."
+    ]
+  }
+}

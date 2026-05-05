@@ -1,0 +1,4 @@
+display_name: Docker Isolated Testing
+short_description: Run project tests inside disposable Docker containers for isolation and reproducibility.
+default_prompt: Test this project in an isolated Docker container and report the exact command, result, and cleanup.
+

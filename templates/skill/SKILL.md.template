@@ -1,0 +1,23 @@
+---
+name: skill-name
+description: Use this skill when TODO. Include concrete trigger phrases, task types, and boundaries.
+---
+
+# Skill Name
+
+## Use When
+
+- TODO: List the signals that should trigger this skill.
+- TODO: Mention when not to use it if adjacent skills could overlap.
+
+## Workflow
+
+1. TODO: Gather the minimum context needed.
+2. TODO: Execute the reusable steps.
+3. TODO: Verify the result.
+
+## References
+
+- Load files from `references/` only when the task needs the extra detail.
+- Run scripts from `scripts/` when deterministic behavior matters.
+

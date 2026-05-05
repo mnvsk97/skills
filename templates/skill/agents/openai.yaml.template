@@ -1,0 +1,4 @@
+display_name: Skill Name
+short_description: Short human-facing description of what this skill helps with.
+default_prompt: Use this skill to handle the workflow it describes.
+
