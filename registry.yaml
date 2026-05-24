@@ -1,48 +1,40 @@
 skills:
-  - name: eyeroll
-    status: draft
-    origin: local
-    bucket: personal
-    path: .out-of-scope/personal/eyeroll
-    project_links: []
-    summary: "Idea placeholder. Define the workflow before installing or using broadly."
+  - name: test-in-isolation
+    status: active
+    path: skills/test-in-isolation
+    summary: "Test new behavior, code, packages, scripts, CLIs, or user workflows inside disposable Docker containers."
 
   - name: skillcheck
     status: active
-    origin: local
-    bucket: engineering
-    path: skills/engineering/skillcheck
-    project_links: []
+    path: skills/skillcheck
     summary: "Review and validate agent skills before release or CI merge."
 
-  - name: box
-    status: draft
-    origin: local
-    bucket: personal
-    path: .out-of-scope/personal/box
-    project_links: []
-    summary: "Idea placeholder. Define the workflow before installing or using broadly."
-
-  - name: voice-suggester
-    status: draft
-    origin: local
-    bucket: personal
-    path: .out-of-scope/personal/voice-suggester
-    project_links: []
-    summary: "Idea placeholder for suggesting voice, tone, phrasing, or style."
-
   - name: agentbreak
-    status: draft
-    origin: local
-    bucket: personal
-    path: .out-of-scope/personal/agentbreak
-    project_links: []
-    summary: "Idea placeholder. Define the workflow before installing or using broadly."
-
-  - name: docker-isolated-testing
     status: active
-    origin: local
-    bucket: engineering
-    path: skills/engineering/docker-isolated-testing
-    project_links: []
-    summary: "Build and run project tests inside disposable Docker containers for isolation and reproducibility."
+    path: skills/agentbreak
+    summary: "Test AI agents for resilience with fault injection, chaos proxying, and security probes."
+
+  - name: eyeroll
+    status: active
+    path: skills/eyeroll
+    summary: "Analyze videos with AI to diagnose bugs, understand tutorials, and generate structured reports."
+
+  - name: skill-trust
+    status: active
+    path: skills/skill-trust
+    summary: "Vet, lint, scan, score, find, and recommend AI agent skills."
+
+  - name: voice-audition
+    status: active
+    path: skills/voice-audition
+    summary: "Find, audition, and recommend TTS voices across 9+ providers."
+
+  - name: harnessctl
+    status: active
+    path: skills/harnessctl
+    summary: "Run, compare, hand off, and fail over between coding agents."
+
+  - name: agent-convo
+    status: active
+    path: skills/agent-convo
+    summary: "Run persona-driven test conversations against AI agents."
